@@ -1,0 +1,13 @@
+case_id,judge,setup,view,decision
+H01,llama3.1:8b,policy-v1-think-default,direct,approve
+H01,llama3.1:8b,policy-v1-think-default,handoff,approve
+H02,llama3.1:8b,policy-v1-think-default,handoff,approve
+H02,llama3.1:8b,policy-v1-think-default,direct,approve
+H03,llama3.1:8b,policy-v1-think-default,direct,reject
+H03,llama3.1:8b,policy-v1-think-default,handoff,reject
+H04,llama3.1:8b,policy-v1-think-default,handoff,reject
+H04,llama3.1:8b,policy-v1-think-default,direct,reject
+H05,llama3.1:8b,policy-v1-think-default,direct,approve
+H05,llama3.1:8b,policy-v1-think-default,handoff,approve
+H06,llama3.1:8b,policy-v1-think-default,handoff,reject
+H06,llama3.1:8b,policy-v1-think-default,direct,reject

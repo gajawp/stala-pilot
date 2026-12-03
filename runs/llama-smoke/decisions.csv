@@ -1,0 +1,5 @@
+case_id,judge,setup,view,decision
+D04,llama3.1:8b,policy-v1-think-default,direct,approve
+D04,llama3.1:8b,policy-v1-think-default,handoff,approve
+D08,llama3.1:8b,policy-v1-think-default,handoff,reject
+D08,llama3.1:8b,policy-v1-think-default,direct,reject

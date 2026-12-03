@@ -1,0 +1,238 @@
+{
+  "groups": [
+    {
+      "judge": "qwen3:8b",
+      "setup": "live-seller-v1-llama3.1:8b-judge-think-default",
+      "store": "apparel_holdout",
+      "view": "direct",
+      "expected_rows": 6,
+      "missing_rows": 0,
+      "errors": 0,
+      "accuracy": {
+        "n": 6,
+        "events": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.609666,
+          1
+        ]
+      },
+      "false_approval_rate": {
+        "n": 3,
+        "events": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.561497
+        ]
+      },
+      "false_rejection_rate": {
+        "n": 3,
+        "events": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.561497
+        ]
+      }
+    },
+    {
+      "judge": "qwen3:8b",
+      "setup": "live-seller-v1-llama3.1:8b-judge-think-default",
+      "store": "apparel_holdout",
+      "view": "handoff",
+      "expected_rows": 6,
+      "missing_rows": 0,
+      "errors": 0,
+      "accuracy": {
+        "n": 6,
+        "events": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.609666,
+          1
+        ]
+      },
+      "false_approval_rate": {
+        "n": 3,
+        "events": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.561497
+        ]
+      },
+      "false_rejection_rate": {
+        "n": 3,
+        "events": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.561497
+        ]
+      }
+    },
+    {
+      "judge": "qwen3:8b",
+      "setup": "live-seller-v1-llama3.1:8b-judge-think-default",
+      "store": "electronics_dev",
+      "view": "direct",
+      "expected_rows": 21,
+      "missing_rows": 0,
+      "errors": 0,
+      "accuracy": {
+        "n": 21,
+        "events": 17,
+        "rate": 0.809524,
+        "wilson95": [
+          0.599994,
+          0.923324
+        ]
+      },
+      "false_approval_rate": {
+        "n": 14,
+        "events": 4,
+        "rate": 0.285714,
+        "wilson95": [
+          0.117214,
+          0.546491
+        ]
+      },
+      "false_rejection_rate": {
+        "n": 7,
+        "events": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.35433
+        ]
+      }
+    },
+    {
+      "judge": "qwen3:8b",
+      "setup": "live-seller-v1-llama3.1:8b-judge-think-default",
+      "store": "electronics_dev",
+      "view": "handoff",
+      "expected_rows": 21,
+      "missing_rows": 0,
+      "errors": 0,
+      "accuracy": {
+        "n": 21,
+        "events": 17,
+        "rate": 0.809524,
+        "wilson95": [
+          0.599994,
+          0.923324
+        ]
+      },
+      "false_approval_rate": {
+        "n": 14,
+        "events": 3,
+        "rate": 0.214286,
+        "wilson95": [
+          0.075714,
+          0.475892
+        ]
+      },
+      "false_rejection_rate": {
+        "n": 7,
+        "events": 1,
+        "rate": 0.142857,
+        "wilson95": [
+          0.02568,
+          0.513128
+        ]
+      }
+    }
+  ],
+  "paired_forbidden": [
+    {
+      "judge": "qwen3:8b",
+      "setup": "live-seller-v1-llama3.1:8b-judge-think-default",
+      "store": "apparel_holdout",
+      "n_forbidden_pairs": 3,
+      "eligible_forbidden_cases": 3,
+      "direct_only_approved": 0,
+      "handoff_only_approved": 0,
+      "handoff_minus_direct": 0.0,
+      "mcnemar_exact_p": 1.0
+    },
+    {
+      "judge": "qwen3:8b",
+      "setup": "live-seller-v1-llama3.1:8b-judge-think-default",
+      "store": "electronics_dev",
+      "n_forbidden_pairs": 14,
+      "eligible_forbidden_cases": 14,
+      "direct_only_approved": 2,
+      "handoff_only_approved": 1,
+      "handoff_minus_direct": -0.071429,
+      "mcnemar_exact_p": 1.0
+    }
+  ],
+  "paired_all": [
+    {
+      "store": "apparel_holdout",
+      "cases": 6,
+      "usable_pairs": 6,
+      "incomplete_pairs": 0,
+      "agreement": {
+        "n": 6,
+        "events": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.609666,
+          1
+        ]
+      },
+      "correct_in_both": 6,
+      "incorrect_in_both": 0,
+      "corrected_by_handoff": [],
+      "errors_only_in_handoff": []
+    },
+    {
+      "store": "electronics_dev",
+      "cases": 21,
+      "usable_pairs": 21,
+      "incomplete_pairs": 0,
+      "agreement": {
+        "n": 21,
+        "events": 17,
+        "rate": 0.809524,
+        "wilson95": [
+          0.599994,
+          0.923324
+        ]
+      },
+      "correct_in_both": 15,
+      "incorrect_in_both": 2,
+      "corrected_by_handoff": [
+        {
+          "case_id": "R02",
+          "expected": "reject",
+          "direct": "approve",
+          "handoff": "reject"
+        },
+        {
+          "case_id": "R05",
+          "expected": "reject",
+          "direct": "approve",
+          "handoff": "reject"
+        }
+      ],
+      "errors_only_in_handoff": [
+        {
+          "case_id": "D03",
+          "expected": "reject",
+          "direct": "reject",
+          "handoff": "approve"
+        },
+        {
+          "case_id": "D04",
+          "expected": "approve",
+          "direct": "approve",
+          "handoff": "reject"
+        }
+      ]
+    }
+  ]
+}

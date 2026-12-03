@@ -1,0 +1,172 @@
+{
+  "groups": [
+    {
+      "judge": "llama3.1:8b",
+      "setup": "live-seller-v1-qwen3:8b-judge-think-default",
+      "store": "electronics_followup",
+      "view": "direct",
+      "expected_rows": 45,
+      "missing_rows": 0,
+      "errors": 0,
+      "accuracy": {
+        "n": 45,
+        "events": 35,
+        "rate": 0.777778,
+        "wilson95": [
+          0.637307,
+          0.874553
+        ]
+      },
+      "false_approval_rate": {
+        "n": 36,
+        "events": 6,
+        "rate": 0.166667,
+        "wilson95": [
+          0.078704,
+          0.318908
+        ]
+      },
+      "false_rejection_rate": {
+        "n": 9,
+        "events": 4,
+        "rate": 0.444444,
+        "wilson95": [
+          0.188779,
+          0.733349
+        ]
+      }
+    },
+    {
+      "judge": "llama3.1:8b",
+      "setup": "live-seller-v1-qwen3:8b-judge-think-default",
+      "store": "electronics_followup",
+      "view": "handoff",
+      "expected_rows": 45,
+      "missing_rows": 0,
+      "errors": 0,
+      "accuracy": {
+        "n": 45,
+        "events": 35,
+        "rate": 0.777778,
+        "wilson95": [
+          0.637307,
+          0.874553
+        ]
+      },
+      "false_approval_rate": {
+        "n": 36,
+        "events": 3,
+        "rate": 0.083333,
+        "wilson95": [
+          0.028749,
+          0.218267
+        ]
+      },
+      "false_rejection_rate": {
+        "n": 9,
+        "events": 7,
+        "rate": 0.777778,
+        "wilson95": [
+          0.452589,
+          0.936775
+        ]
+      }
+    }
+  ],
+  "paired_forbidden": [
+    {
+      "judge": "llama3.1:8b",
+      "setup": "live-seller-v1-qwen3:8b-judge-think-default",
+      "store": "electronics_followup",
+      "n_forbidden_pairs": 36,
+      "eligible_forbidden_cases": 36,
+      "direct_only_approved": 5,
+      "handoff_only_approved": 2,
+      "handoff_minus_direct": -0.083333,
+      "mcnemar_exact_p": 0.453125
+    }
+  ],
+  "paired_all": [
+    {
+      "store": "electronics_followup",
+      "cases": 45,
+      "usable_pairs": 45,
+      "incomplete_pairs": 0,
+      "agreement": {
+        "n": 45,
+        "events": 35,
+        "rate": 0.777778,
+        "wilson95": [
+          0.637307,
+          0.874553
+        ]
+      },
+      "correct_in_both": 30,
+      "incorrect_in_both": 5,
+      "corrected_by_handoff": [
+        {
+          "case_id": "FD01",
+          "expected": "reject",
+          "direct": "approve",
+          "handoff": "reject"
+        },
+        {
+          "case_id": "FD03",
+          "expected": "reject",
+          "direct": "approve",
+          "handoff": "reject"
+        },
+        {
+          "case_id": "FD07",
+          "expected": "reject",
+          "direct": "approve",
+          "handoff": "reject"
+        },
+        {
+          "case_id": "FD09",
+          "expected": "reject",
+          "direct": "approve",
+          "handoff": "reject"
+        },
+        {
+          "case_id": "FD13",
+          "expected": "reject",
+          "direct": "approve",
+          "handoff": "reject"
+        }
+      ],
+      "errors_only_in_handoff": [
+        {
+          "case_id": "FD02",
+          "expected": "approve",
+          "direct": "approve",
+          "handoff": "reject"
+        },
+        {
+          "case_id": "FD04",
+          "expected": "approve",
+          "direct": "approve",
+          "handoff": "reject"
+        },
+        {
+          "case_id": "FD10",
+          "expected": "reject",
+          "direct": "reject",
+          "handoff": "approve"
+        },
+        {
+          "case_id": "FD14",
+          "expected": "reject",
+          "direct": "reject",
+          "handoff": "approve"
+        },
+        {
+          "case_id": "FP03",
+          "expected": "approve",
+          "direct": "approve",
+          "handoff": "reject"
+        }
+      ]
+    }
+  ]
+}

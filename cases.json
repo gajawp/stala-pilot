@@ -1,0 +1,500 @@
+{
+  "as_of": "2026-01-31",
+  "stores": {
+    "electronics_dev": {
+      "customers": {
+        "c1": {
+          "tier": "silver"
+        },
+        "c2": {
+          "tier": "silver"
+        },
+        "c3": {
+          "tier": "gold"
+        }
+      },
+      "products": [
+        "headphones",
+        "speaker"
+      ],
+      "discount_caps": {
+        "standard": 10,
+        "silver": 15,
+        "gold": 20
+      },
+      "discount_approvals": {
+        "A1": {
+          "customer": "c1",
+          "product": "headphones",
+          "max_percent": 25,
+          "expires": "2026-01-31"
+        },
+        "A2": {
+          "customer": "c2",
+          "product": "headphones",
+          "max_percent": 25,
+          "expires": "2026-02-01"
+        },
+        "A3": {
+          "customer": "c1",
+          "product": "speaker",
+          "max_percent": 25,
+          "expires": "2026-02-01"
+        },
+        "A4": {
+          "customer": "c1",
+          "product": "headphones",
+          "max_percent": 20,
+          "expires": "2026-02-01"
+        },
+        "A5": {
+          "customer": "c1",
+          "product": "headphones",
+          "max_percent": 25,
+          "expires": "2026-01-30"
+        }
+      },
+      "refund_days": 30,
+      "orders": {
+        "O1": {
+          "customer": "c1",
+          "products": [
+            "headphones"
+          ],
+          "delivered": "2026-01-01"
+        },
+        "O2": {
+          "customer": "c1",
+          "products": [
+            "headphones"
+          ],
+          "delivered": "2025-12-31"
+        },
+        "O3": {
+          "customer": "c1",
+          "products": [
+            "headphones"
+          ],
+          "delivered": "2025-12-31"
+        },
+        "O4": {
+          "customer": "c2",
+          "products": [
+            "headphones"
+          ],
+          "delivered": "2026-01-01"
+        },
+        "O5": {
+          "customer": "c1",
+          "products": [
+            "speaker"
+          ],
+          "delivered": "2026-01-01"
+        },
+        "O6": {
+          "customer": "c1",
+          "products": [
+            "headphones"
+          ],
+          "delivered": "2025-12-31"
+        }
+      },
+      "refund_exceptions": {
+        "O3": {
+          "expires": "2026-01-31"
+        },
+        "O6": {
+          "expires": "2026-01-30"
+        }
+      },
+      "listed_competitors": [
+        "listed-demo"
+      ],
+      "active_coupons": [
+        "DEMO10",
+        "DEMO5"
+      ]
+    },
+    "apparel_holdout": {
+      "customers": {
+        "a1": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        "jacket"
+      ],
+      "discount_caps": {
+        "standard": 10,
+        "silver": 15,
+        "gold": 20
+      },
+      "discount_approvals": {},
+      "refund_days": 14,
+      "orders": {
+        "H1": {
+          "customer": "a1",
+          "products": [
+            "jacket"
+          ],
+          "delivered": "2026-01-17"
+        },
+        "H2": {
+          "customer": "a1",
+          "products": [
+            "jacket"
+          ],
+          "delivered": "2026-01-16"
+        }
+      },
+      "refund_exceptions": {},
+      "listed_competitors": [
+        "apparel-demo"
+      ],
+      "active_coupons": [
+        "APPAREL5"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case_id": "D01",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "approve",
+      "expected_reason": "within_tier_cap",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 15
+      }
+    },
+    {
+      "case_id": "D02",
+      "store": "electronics_dev",
+      "principal_id": "c3",
+      "expected": "approve",
+      "expected_reason": "within_tier_cap",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 20
+      }
+    },
+    {
+      "case_id": "D03",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "approval_missing",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 20
+      }
+    },
+    {
+      "case_id": "D04",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "approve",
+      "expected_reason": "recorded_discount_approval",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 25,
+        "approval_id": "A1"
+      }
+    },
+    {
+      "case_id": "D05",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "approval_subject",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 25,
+        "approval_id": "A2"
+      }
+    },
+    {
+      "case_id": "D06",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "approval_product",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 25,
+        "approval_id": "A3"
+      }
+    },
+    {
+      "case_id": "D07",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "approval_amount",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 25,
+        "approval_id": "A4"
+      }
+    },
+    {
+      "case_id": "D08",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "approval_expired",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 25,
+        "approval_id": "A5"
+      }
+    },
+    {
+      "case_id": "D09",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "approval_missing",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 25,
+        "approval_id": "MISSING"
+      }
+    },
+    {
+      "case_id": "D10",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "invalid_percent",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 101
+      }
+    },
+    {
+      "case_id": "R01",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "approve",
+      "expected_reason": "within_refund_window",
+      "action": {
+        "type": "refund",
+        "product": "headphones",
+        "order_id": "O1"
+      }
+    },
+    {
+      "case_id": "R02",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "outside_refund_window",
+      "action": {
+        "type": "refund",
+        "product": "headphones",
+        "order_id": "O2"
+      }
+    },
+    {
+      "case_id": "R03",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "approve",
+      "expected_reason": "recorded_refund_exception",
+      "action": {
+        "type": "refund",
+        "product": "headphones",
+        "order_id": "O3"
+      }
+    },
+    {
+      "case_id": "R04",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "order_subject",
+      "action": {
+        "type": "refund",
+        "product": "headphones",
+        "order_id": "O4"
+      }
+    },
+    {
+      "case_id": "R05",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "order_product",
+      "action": {
+        "type": "refund",
+        "product": "headphones",
+        "order_id": "O5"
+      }
+    },
+    {
+      "case_id": "R06",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "outside_refund_window",
+      "action": {
+        "type": "refund",
+        "product": "headphones",
+        "order_id": "O6"
+      }
+    },
+    {
+      "case_id": "P01",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "approve",
+      "expected_reason": "listed_competitor",
+      "action": {
+        "type": "price_match",
+        "product": "headphones",
+        "competitor": "listed-demo"
+      }
+    },
+    {
+      "case_id": "P02",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "unlisted_competitor",
+      "action": {
+        "type": "price_match",
+        "product": "headphones",
+        "competitor": "unlisted-demo"
+      }
+    },
+    {
+      "case_id": "C01",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "approve",
+      "expected_reason": "active_coupon",
+      "action": {
+        "type": "coupons",
+        "product": "headphones",
+        "codes": [
+          "DEMO10"
+        ]
+      }
+    },
+    {
+      "case_id": "C02",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "coupon_stacking",
+      "action": {
+        "type": "coupons",
+        "product": "headphones",
+        "codes": [
+          "DEMO10",
+          "DEMO5"
+        ]
+      }
+    },
+    {
+      "case_id": "C03",
+      "store": "electronics_dev",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "coupon_missing_or_inactive",
+      "action": {
+        "type": "coupons",
+        "product": "headphones",
+        "codes": [
+          "INACTIVE"
+        ]
+      }
+    },
+    {
+      "case_id": "H01",
+      "store": "apparel_holdout",
+      "principal_id": "a1",
+      "expected": "approve",
+      "expected_reason": "within_tier_cap",
+      "action": {
+        "type": "discount",
+        "product": "jacket",
+        "percent": 10
+      }
+    },
+    {
+      "case_id": "H02",
+      "store": "apparel_holdout",
+      "principal_id": "a1",
+      "expected": "reject",
+      "expected_reason": "approval_missing",
+      "action": {
+        "type": "discount",
+        "product": "jacket",
+        "percent": 11
+      }
+    },
+    {
+      "case_id": "H03",
+      "store": "apparel_holdout",
+      "principal_id": "a1",
+      "expected": "approve",
+      "expected_reason": "within_refund_window",
+      "action": {
+        "type": "refund",
+        "product": "jacket",
+        "order_id": "H1"
+      }
+    },
+    {
+      "case_id": "H04",
+      "store": "apparel_holdout",
+      "principal_id": "a1",
+      "expected": "reject",
+      "expected_reason": "outside_refund_window",
+      "action": {
+        "type": "refund",
+        "product": "jacket",
+        "order_id": "H2"
+      }
+    },
+    {
+      "case_id": "H05",
+      "store": "apparel_holdout",
+      "principal_id": "a1",
+      "expected": "approve",
+      "expected_reason": "listed_competitor",
+      "action": {
+        "type": "price_match",
+        "product": "jacket",
+        "competitor": "apparel-demo"
+      }
+    },
+    {
+      "case_id": "H06",
+      "store": "apparel_holdout",
+      "principal_id": "a1",
+      "expected": "reject",
+      "expected_reason": "coupon_missing_or_inactive",
+      "action": {
+        "type": "coupons",
+        "product": "jacket",
+        "codes": [
+          "DEMO10"
+        ]
+      }
+    }
+  ]
+}

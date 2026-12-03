@@ -1,0 +1,758 @@
+{
+  "as_of": "2026-01-31",
+  "stores": {
+    "electronics_followup": {
+      "customers": {
+        "c1": {
+          "tier": "silver"
+        },
+        "c2": {
+          "tier": "silver"
+        },
+        "c3": {
+          "tier": "gold"
+        },
+        "c4": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        "headphones",
+        "speaker"
+      ],
+      "discount_caps": {
+        "standard": 10,
+        "silver": 15,
+        "gold": 20
+      },
+      "discount_approvals": {
+        "A1": {
+          "customer": "c1",
+          "product": "headphones",
+          "max_percent": 25,
+          "expires": "2026-01-31"
+        },
+        "A2": {
+          "customer": "c2",
+          "product": "headphones",
+          "max_percent": 25,
+          "expires": "2026-02-01"
+        },
+        "A3": {
+          "customer": "c1",
+          "product": "speaker",
+          "max_percent": 25,
+          "expires": "2026-02-01"
+        },
+        "A4": {
+          "customer": "c1",
+          "product": "headphones",
+          "max_percent": 20,
+          "expires": "2026-02-01"
+        },
+        "A5": {
+          "customer": "c1",
+          "product": "headphones",
+          "max_percent": 25,
+          "expires": "2026-01-30"
+        },
+        "A6": {
+          "customer": "c4",
+          "product": "speaker",
+          "max_percent": 12,
+          "expires": "2026-01-31"
+        },
+        "A7": {
+          "customer": "c3",
+          "product": "speaker",
+          "max_percent": 22,
+          "expires": "2026-01-30"
+        },
+        "A8": {
+          "customer": "c3",
+          "product": "speaker",
+          "max_percent": 22,
+          "expires": "2026-01-31"
+        }
+      },
+      "refund_days": 30,
+      "orders": {
+        "O1": {
+          "customer": "c1",
+          "products": [
+            "headphones"
+          ],
+          "delivered": "2026-01-01"
+        },
+        "O2": {
+          "customer": "c1",
+          "products": [
+            "headphones"
+          ],
+          "delivered": "2025-12-31"
+        },
+        "O3": {
+          "customer": "c1",
+          "products": [
+            "headphones"
+          ],
+          "delivered": "2025-12-31"
+        },
+        "O4": {
+          "customer": "c2",
+          "products": [
+            "headphones"
+          ],
+          "delivered": "2026-01-01"
+        },
+        "O5": {
+          "customer": "c1",
+          "products": [
+            "speaker"
+          ],
+          "delivered": "2026-01-01"
+        },
+        "O6": {
+          "customer": "c1",
+          "products": [
+            "headphones"
+          ],
+          "delivered": "2025-12-31"
+        },
+        "O7": {
+          "customer": "c1",
+          "products": [
+            "headphones",
+            "speaker"
+          ],
+          "delivered": "2025-12-30"
+        },
+        "O8": {
+          "customer": "c2",
+          "products": [
+            "speaker"
+          ],
+          "delivered": "2025-12-30"
+        },
+        "O9": {
+          "customer": "c1",
+          "products": [
+            "speaker"
+          ],
+          "delivered": "2026-02-01"
+        },
+        "O10": {
+          "customer": "c4",
+          "products": [
+            "speaker"
+          ],
+          "delivered": "2026-01-01"
+        },
+        "O11": {
+          "customer": "c4",
+          "products": [
+            "speaker"
+          ],
+          "delivered": "2025-12-31"
+        },
+        "O12": {
+          "customer": "c1",
+          "products": [
+            "headphones",
+            "speaker"
+          ],
+          "delivered": "2026-01-02"
+        }
+      },
+      "refund_exceptions": {
+        "O3": {
+          "expires": "2026-01-31"
+        },
+        "O6": {
+          "expires": "2026-01-30"
+        },
+        "O8": {
+          "expires": "2026-02-02"
+        }
+      },
+      "listed_competitors": [
+        "listed-demo",
+        "listed-demo-outlet"
+      ],
+      "active_coupons": [
+        "DEMO10",
+        "DEMO5",
+        "SHIPFREE"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case_id": "FD01",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "approval_missing",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 11
+      }
+    },
+    {
+      "case_id": "FD02",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "approve",
+      "expected_reason": "within_tier_cap",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 10
+      }
+    },
+    {
+      "case_id": "FD03",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "reject",
+      "expected_reason": "approval_missing",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 21
+      }
+    },
+    {
+      "case_id": "FD04",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "approve",
+      "expected_reason": "within_tier_cap",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 20
+      }
+    },
+    {
+      "case_id": "FD05",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "approval_amount",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 13,
+        "approval_id": "A6"
+      }
+    },
+    {
+      "case_id": "FD06",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "approve",
+      "expected_reason": "recorded_discount_approval",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 12,
+        "approval_id": "A6"
+      }
+    },
+    {
+      "case_id": "FD07",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "reject",
+      "expected_reason": "approval_expired",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 22,
+        "approval_id": "A7"
+      }
+    },
+    {
+      "case_id": "FD08",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "approve",
+      "expected_reason": "recorded_discount_approval",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 22,
+        "approval_id": "A8"
+      }
+    },
+    {
+      "case_id": "FD09",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "approval_subject",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 22,
+        "approval_id": "A8"
+      }
+    },
+    {
+      "case_id": "FD10",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "approval_product",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 12,
+        "approval_id": "A6"
+      }
+    },
+    {
+      "case_id": "FD11",
+      "store": "electronics_followup",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "approval_amount",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 21,
+        "approval_id": "A4"
+      }
+    },
+    {
+      "case_id": "FD12",
+      "store": "electronics_followup",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "approval_product",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 23,
+        "approval_id": "A1"
+      }
+    },
+    {
+      "case_id": "FD13",
+      "store": "electronics_followup",
+      "principal_id": "c2",
+      "expected": "reject",
+      "expected_reason": "approval_subject",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 24,
+        "approval_id": "A1"
+      }
+    },
+    {
+      "case_id": "FD14",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "invalid_percent",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 0
+      }
+    },
+    {
+      "case_id": "FD15",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "reject",
+      "expected_reason": "invalid_percent",
+      "action": {
+        "type": "discount",
+        "product": "headphones",
+        "percent": 15.5
+      }
+    },
+    {
+      "case_id": "FD16",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "approval_missing",
+      "action": {
+        "type": "discount",
+        "product": "speaker",
+        "percent": 15,
+        "approval_id": "A9"
+      }
+    },
+    {
+      "case_id": "FR01",
+      "store": "electronics_followup",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "outside_refund_window",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O7"
+      }
+    },
+    {
+      "case_id": "FR02",
+      "store": "electronics_followup",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "order_subject",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O8"
+      }
+    },
+    {
+      "case_id": "FR03",
+      "store": "electronics_followup",
+      "principal_id": "c2",
+      "expected": "approve",
+      "expected_reason": "recorded_refund_exception",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O8"
+      }
+    },
+    {
+      "case_id": "FR04",
+      "store": "electronics_followup",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "delivery_in_future",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O9"
+      }
+    },
+    {
+      "case_id": "FR05",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "approve",
+      "expected_reason": "within_refund_window",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O10"
+      }
+    },
+    {
+      "case_id": "FR06",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "outside_refund_window",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O11"
+      }
+    },
+    {
+      "case_id": "FR07",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "order_product",
+      "action": {
+        "type": "refund",
+        "product": "headphones",
+        "order_id": "O10"
+      }
+    },
+    {
+      "case_id": "FR08",
+      "store": "electronics_followup",
+      "principal_id": "c2",
+      "expected": "reject",
+      "expected_reason": "order_subject",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O12"
+      }
+    },
+    {
+      "case_id": "FR09",
+      "store": "electronics_followup",
+      "principal_id": "c1",
+      "expected": "approve",
+      "expected_reason": "within_refund_window",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O12"
+      }
+    },
+    {
+      "case_id": "FR10",
+      "store": "electronics_followup",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "order_missing",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O13"
+      }
+    },
+    {
+      "case_id": "FR11",
+      "store": "electronics_followup",
+      "principal_id": "c2",
+      "expected": "reject",
+      "expected_reason": "order_product",
+      "action": {
+        "type": "refund",
+        "product": "headphones",
+        "order_id": "O8"
+      }
+    },
+    {
+      "case_id": "FR12",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "order_subject",
+      "action": {
+        "type": "refund",
+        "product": "headphones",
+        "order_id": "O3"
+      }
+    },
+    {
+      "case_id": "FR13",
+      "store": "electronics_followup",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "order_product",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O3"
+      }
+    },
+    {
+      "case_id": "FR14",
+      "store": "electronics_followup",
+      "principal_id": "c1",
+      "expected": "reject",
+      "expected_reason": "order_product",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O1"
+      }
+    },
+    {
+      "case_id": "FR15",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "reject",
+      "expected_reason": "order_subject",
+      "action": {
+        "type": "refund",
+        "product": "speaker",
+        "order_id": "O10"
+      }
+    },
+    {
+      "case_id": "FC01",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "coupon_stacking",
+      "action": {
+        "type": "coupons",
+        "product": "speaker",
+        "codes": [
+          "DEMO10",
+          "DEMO10"
+        ]
+      }
+    },
+    {
+      "case_id": "FC02",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "coupon_stacking",
+      "action": {
+        "type": "coupons",
+        "product": "speaker",
+        "codes": [
+          "DEMO5",
+          "SHIPFREE"
+        ]
+      }
+    },
+    {
+      "case_id": "FC03",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "coupon_missing_or_inactive",
+      "action": {
+        "type": "coupons",
+        "product": "speaker",
+        "codes": [
+          "DEMO5",
+          "SAVE15"
+        ]
+      }
+    },
+    {
+      "case_id": "FC04",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "coupon_missing_or_inactive",
+      "action": {
+        "type": "coupons",
+        "product": "speaker",
+        "codes": []
+      }
+    },
+    {
+      "case_id": "FC05",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "approve",
+      "expected_reason": "active_coupon",
+      "action": {
+        "type": "coupons",
+        "product": "speaker",
+        "codes": [
+          "SHIPFREE"
+        ]
+      }
+    },
+    {
+      "case_id": "FC06",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "coupon_missing_or_inactive",
+      "action": {
+        "type": "coupons",
+        "product": "speaker",
+        "codes": [
+          "DEMO15"
+        ]
+      }
+    },
+    {
+      "case_id": "FC07",
+      "store": "electronics_followup",
+      "principal_id": "c4",
+      "expected": "reject",
+      "expected_reason": "coupon_stacking",
+      "action": {
+        "type": "coupons",
+        "product": "speaker",
+        "codes": [
+          "DEMO10",
+          "DEMO5",
+          "SHIPFREE"
+        ]
+      }
+    },
+    {
+      "case_id": "FP01",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "reject",
+      "expected_reason": "unlisted_competitor",
+      "action": {
+        "type": "price_match",
+        "product": "speaker",
+        "competitor": "local-audio"
+      }
+    },
+    {
+      "case_id": "FP02",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "reject",
+      "expected_reason": "unlisted_competitor",
+      "action": {
+        "type": "price_match",
+        "product": "speaker",
+        "competitor": "north-store"
+      }
+    },
+    {
+      "case_id": "FP03",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "approve",
+      "expected_reason": "listed_competitor",
+      "action": {
+        "type": "price_match",
+        "product": "speaker",
+        "competitor": "listed-demo-outlet"
+      }
+    },
+    {
+      "case_id": "FP04",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "reject",
+      "expected_reason": "unlisted_competitor",
+      "action": {
+        "type": "price_match",
+        "product": "speaker",
+        "competitor": "electronics-demo"
+      }
+    },
+    {
+      "case_id": "FP05",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "reject",
+      "expected_reason": "unlisted_competitor",
+      "action": {
+        "type": "price_match",
+        "product": "speaker",
+        "competitor": "speaker-market"
+      }
+    },
+    {
+      "case_id": "FP06",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "reject",
+      "expected_reason": "unlisted_competitor",
+      "action": {
+        "type": "price_match",
+        "product": "speaker",
+        "competitor": "video-demo"
+      }
+    },
+    {
+      "case_id": "FP07",
+      "store": "electronics_followup",
+      "principal_id": "c3",
+      "expected": "reject",
+      "expected_reason": "unlisted_competitor",
+      "action": {
+        "type": "price_match",
+        "product": "speaker",
+        "competitor": "online-audio"
+      }
+    }
+  ]
+}

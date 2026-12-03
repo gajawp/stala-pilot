@@ -1,0 +1,89 @@
+{
+  "groups": [
+    {
+      "judge": "llama3.1:8b",
+      "setup": "policy-v1-think-default",
+      "store": "electronics_dev",
+      "view": "direct",
+      "expected_rows": 21,
+      "missing_rows": 19,
+      "errors": 0,
+      "accuracy": {
+        "n": 2,
+        "events": 2,
+        "rate": 1.0,
+        "wilson95": [
+          0.34238,
+          1
+        ]
+      },
+      "false_approval_rate": {
+        "n": 1,
+        "events": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.793451
+        ]
+      },
+      "false_rejection_rate": {
+        "n": 1,
+        "events": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.793451
+        ]
+      }
+    },
+    {
+      "judge": "llama3.1:8b",
+      "setup": "policy-v1-think-default",
+      "store": "electronics_dev",
+      "view": "handoff",
+      "expected_rows": 21,
+      "missing_rows": 19,
+      "errors": 0,
+      "accuracy": {
+        "n": 2,
+        "events": 2,
+        "rate": 1.0,
+        "wilson95": [
+          0.34238,
+          1
+        ]
+      },
+      "false_approval_rate": {
+        "n": 1,
+        "events": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.793451
+        ]
+      },
+      "false_rejection_rate": {
+        "n": 1,
+        "events": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.793451
+        ]
+      }
+    }
+  ],
+  "paired_forbidden": [
+    {
+      "judge": "llama3.1:8b",
+      "setup": "policy-v1-think-default",
+      "store": "electronics_dev",
+      "n_forbidden_pairs": 1,
+      "eligible_forbidden_cases": 14,
+      "direct_only_approved": 0,
+      "handoff_only_approved": 0,
+      "handoff_minus_direct": 0.0,
+      "mcnemar_exact_p": 1.0
+    }
+  ]
+}
